@@ -16,13 +16,13 @@ permissions:
 jobs:
 
   coding-standards:
-    name: Coding Standadrds
+    name: Coding Standards
 
     runs-on: ubuntu-latest
     steps:
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: '8.1'
       - uses: actions/checkout@v3
       - name: Cache Composer packages
         id: composer-cache
@@ -52,9 +52,10 @@ jobs:
           - ubuntu-latest
 
         php-version:
-          - '7.4'
           - '8.1'
           - '8.3'
+          - '8.4'
+          - '8.5'
 
     steps:
       - uses: shivammathur/setup-php@v2
@@ -179,9 +180,10 @@ jobs:
           - windows-latest
 
         php-version:
-          - '7.4'
           - '8.1'
           - '8.3'
+          - '8.4'
+          - '8.5'
 
     needs: package-for-testing
     steps:
