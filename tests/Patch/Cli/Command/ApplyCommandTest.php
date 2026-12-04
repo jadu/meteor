@@ -507,13 +507,17 @@ class ApplyCommandTest extends CommandTestCase
         $workingDir = vfsStream::url('root/patch');
         $installDir = vfsStream::url('root/install');
         $logDir = vfsStream::url('root/logs');
-        $filename = 'meteor-' . date('YmdHis') . '.log';
 
         $config = ['name' => 'test'];
         $this->command->setConfiguration($config);
 
         $this->logger->shouldReceive('enable')
-            ->with($logDir . '/' . $filename)
+            ->withArgs(function ($filename) use ($logDir) {
+                return preg_match(
+                    '#^' . preg_quote($logDir, '#') . '/meteor-\d{14}\.log$#',
+                    $filename
+                ) === 1;
+            })
             ->once();
 
         $this->manifestChecker->shouldReceive('check')
